@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Zeta AI Studio</title>
+
+<link rel="stylesheet" href="styles.css">
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
+</head>
+
+<body>
+
+<!-- Background Effects -->
+
+<div class="bg-glow-left"></div>
+<div class="bg-glow-right"></div>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+    <div class="brand">
+
+        <img
+        src="assets/zeta-logo.png"
+        alt="logo">
+
+        <div>
+
+            <h2>Zeta AI Studio</h2>
+
+            <span>
+                Unified AI Analytics Platform
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="sidebar-nav">
+
+        <button
+        class="nav-btn active"
+        onclick="changeMode('dashboard')">
+
+            📊 Dashboard
+
+        </button>
+
+        <button
+        class="nav-btn"
+        onclick="changeMode('sql')">
+
+            🗄 SQL Analytics
+
+        </button>
+
+        <button
+        class="nav-btn"
+        onclick="changeMode('rag')">
+
+            🧠 RAG Search
+
+        </button>
+
+        <button
+        class="nav-btn"
+        onclick="openInfo()">
+
+            ℹ️ Info
+
+        </button>
+
+        <button
+        class="nav-btn">
+
+            ⚙ Settings
+
+        </button>
+
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-avatar">
+
+            JK
+
+        </div>
+
+        <div>
+
+            <h4>Jaya Krishna</h4>
+
+            <p>Data Engineer</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Main Content -->
+
+<div class="main">
+
+    <div class="top-actions">
+
+        <button class="top-btn">
+
+            🌙 Dark
+
+        </button>
+
+        <button class="top-btn">
+
+            🕘 History
+
+        </button>
+
+    </div>
+
+    <!-- Hero -->
+
+    <div class="hero">
+
+        <h1>
+
+            Zeta AI Studio
+
+        </h1>
+
+        <p>
+
+            Unified SQL • RAG • Analytics Platform
+
+        </p>
+
+    </div>
+
+    <!-- Mode Tabs -->
+
+    <div class="mode-switcher">
+
+        <button
+        id="dashboard-tab"
+        class="mode-tab active-tab"
+        onclick="changeMode('dashboard')">
+
+            📊 Dashboard
+
+        </button>
+
+        <button
+        id="sql-tab"
+        class="mode-tab"
+        onclick="changeMode('sql')">
+
+            🗄 SQL Analytics
+
+        </button>
+
+        <button
+        id="rag-tab"
+        class="mode-tab"
+        onclick="changeMode('rag')">
+
+            🧠 RAG Search
+
+        </button>
+
+    </div>
+
+    <!-- Prompt Card -->
+
+    <div class="prompt-card">
+
+        <h2>
+
+            How can I help you today? 👋
+
+        </h2>
+
+        <p>
+
+            Ask anything about your data,
+            SQL queries, dashboards or documents.
+
+        </p>
+
+        <div class="prompt-box">
+
+            <textarea
+
+            id="question"
+
+            placeholder="Type your question here..."
+
+            ></textarea>
+
+            <button
+
+            class="send-btn"
+
+            onclick="runQuery()">
+
+                ➤
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Suggestions -->
+
+    <div class="suggestions">
+
+        <h4>
+
+            ✨ Try these suggestions
+
+        </h4>
+
+        <div class="suggestion-grid">
+
+            <div
+            class="suggestion-card"
+            onclick="quickAsk('Show domain registrations by year')">
+
+                📈 Show domain registrations by year
+
+            </div>
+
+            <div
+            class="suggestion-card"
+            onclick="quickAsk('Top 10 registrars by domain count')">
+
+                🏆 Top 10 registrars by domain count
+
+            </div>
+
+            <div
+            class="suggestion-card"
+            onclick="quickAsk('Domains expiring in next 30 days')">
+
+                ⏳ Domains expiring in next 30 days
+
+            </div>
+
+            <div
+            class="suggestion-card"
+            onclick="quickAsk('What is the most popular TLD?')">
+
+                🌐 What is the most popular TLD?
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Banner -->
+
+    <div class="powered-banner">
+
+        ⚡ Powered by AI • Built for Speed • Designed for You
+
+    </div>
+
+    <!-- CHAT AREA -->
+
+    <div id="chat-container">
+
+    </div>
+
+</div>
+
+<!-- INFO MODAL -->
+
+<div
+id="infoModal"
+class="modal">
+
+    <div class="modal-content">
+
+        <span
+        class="close"
+        onclick="closeInfo()">
+
+            ×
+
+        </span>
+
+        <h2>
+
+            About Zeta AI Studio
+
+        </h2>
+
+        <br>
+
+        <h3>
+
+            📊 Dashboard
+
+        </h3>
+
+        <p>
+
+            Generate charts,
+            KPIs and visual reports
+            from natural language.
+
+        </p>
+
+        <br>
+
+        <h3>
+
+            🗄 SQL Analytics
+
+        </h3>
+
+        <p>
+
+            Ask questions in plain English.
+            AI converts them into SQL
+            and fetches answers.
+
+        </p>
+
+        <br>
+
+        <h3>
+
+            🧠 RAG Search
+
+        </h3>
+
+        <p>
+
+            Search uploaded documents
+            and answer questions using
+            document context.
+
+        </p>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
